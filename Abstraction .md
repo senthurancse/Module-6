@@ -1,66 +1,40 @@
-# 🐍 Python OOP: Abstract Class & Method Example
+# 🐍 Python OOP: Encapsulation with Private Members
 
 ## 🎯 AIM
 
-To create an **abstract class** named `Shape` with an **abstract method** `calculate_area`, and implement this method in two subclasses: `Rectangle` and `Circle`.
+To implement **Encapsulation** in Python by defining a class `Rectangle` with **private member variables** `__length` and `__breadth`.
 
 ---
 
 ## 🧠 ALGORITHM
 
-1. **Import ABC module**:
-   - Use `from abc import ABC, abstractmethod` to define abstract classes and methods.
+1. **Define the Class**:
+   - Create a class `Rectangle` with two private attributes: `__length` and `__breadth`.
 
-2. **Create Abstract Class `Shape`**:
-   - Define an abstract method `calculate_area()` with `@abstractmethod`.
+2. **Initialize Variables**:
+   - Use the `__init__()` constructor to set initial values for `__length` and `__breadth`.
 
-3. **Create Subclass `Rectangle`**:
-   - Set default values for `length` and `breadth`.
-   - Override `calculate_area()` to compute the rectangle area.
+3. **Print Values**:
+   - Display the private variables from within the class to demonstrate access.
 
-4. **Create Subclass `Circle`**:
-   - Set default value for `radius`.
-   - Override `calculate_area()` to compute the circle area.
-
-5. **Create Objects & Call Methods**:
-   - Instantiate `Rectangle` and `Circle`.
-   - Call their `calculate_area()` methods.
+4. **Instantiate the Object**:
+   - Create an object of the `Rectangle` class to trigger the constructor.
 
 ---
 
 ## 💻 Program
 ```py
-from abc import ABC, abstractmethod
-import math
+class Rectangle:
+    def __init__(self, length, breadth):
+        self.__length = length
+        self.__breadth = breadth
+        print("Length:", self.__length)
+        print("Breadth:", self.__breadth)
 
-class Shape(ABC):
-    @abstractmethod
-    def calculate_area(self):
-        pass
-
-class Rectangle(Shape):
-    def __init__(self, length=5, breadth=3):
-        self.length = length
-        self.breadth = breadth
-
-    def calculate_area(self):
-        return self.length * self.breadth
-
-class Circle(Shape):
-    def __init__(self, radius=4):
-        self.radius = radius
-
-    def calculate_area(self):
-        return math.pi * self.radius ** 2
-
-r = Rectangle(5,3)
-c = Circle(4)
-
-print("Rectangle Area:", r.calculate_area())
-print("Circle Area:", c.calculate_area())
+rect = Rectangle(10, 5)
 ```
 ## Output
-<img width="481" height="698" alt="image" src="https://github.com/user-attachments/assets/25f7ea8a-848f-4294-a0a6-87de90ba71cb" />
+<img width="403" height="245" alt="image" src="https://github.com/user-attachments/assets/2b6677bf-75f2-4d90-bb7f-b2935bce5c71" />
 
 ## Result
-Successfully created an **abstract class** named `Shape` with an **abstract method** `calculate_area`, and implemented this method in two subclasses: `Rectangle` and `Circle`.
+Successfully implemented **Encapsulation** in Python by defining a class `Rectangle` with **private member variables** `__length` and `__breadth`.
